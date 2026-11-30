@@ -1,6 +1,9 @@
 from flask import Flask, render_template
+from database import create_tables
 
 app = Flask(__name__)
+
+create_tables()
 
 @app.route("/")
 def home():
