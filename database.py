@@ -41,3 +41,16 @@ def create_tables():
 
     conn.commit()
     conn.close()
+    def add_student(name, card_id):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO students (name, card_id)
+        VALUES (?, ?)
+    """, (name, card_id))
+
+    conn.commit()
+    conn.close()
+
+    return "Student added successfully"
