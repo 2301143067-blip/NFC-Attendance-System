@@ -67,3 +67,39 @@ def get_student_by_card(card_id):
     conn.close()
 
     return student
+from datetime import datetime
+import sqlite3
+
+def register_attendance(card_id, lecture_id):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    student = get_student_by_card(card_id)
+
+    if student is None:
+        conn.close()
+        return "Student not found"
+
+    now = datetime.now()
+
+    try:
+        cursor.execute("""
+            INSERT INTO attendance
+            (student_id, lecture_id, date, time, status)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            student[0],
+            lecture_id,
+            now.strftime("%Y-%m-%d"),
+            now.strftime("%H:%M:%S"),
+            "Present"
+        ))
+
+        conn.commit()
+        return "Attendance registered successfully"
+
+    except sqlite3.IntegrityError:
+        return "Attendance already registered"
+
+    finally:
+        conn.close()
