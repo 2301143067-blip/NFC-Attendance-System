@@ -103,3 +103,16 @@ def register_attendance(card_id, lecture_id):
 
     finally:
         conn.close()
+def add_lecture(course_name, lecture_date):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO lectures (course_name, lecture_date)
+        VALUES (?, ?)
+    """, (course_name, lecture_date))
+
+    conn.commit()
+    conn.close()
+
+    return "Lecture added successfully"
