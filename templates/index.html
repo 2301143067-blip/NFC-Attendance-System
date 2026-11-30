@@ -8,14 +8,28 @@
 <body>
 
     <h1>NFC Attendance System</h1>
-    <p>Welcome to the Student Attendance System</p>
 
     <h2>Student Attendance</h2>
 
-    <label>Enter NFC Card ID:</label>
-    <input type="text" id="card_id" placeholder="Scan NFC Card">
+    <form action="/attendance" method="POST">
+        <label>NFC Card ID:</label>
+        <input
+            type="text"
+            name="card_id"
+            placeholder="Enter Card ID"
+            required
+        >
 
-    <button>Register Attendance</button>
+        <label>Lecture ID:</label>
+        <input
+            type="number"
+            name="lecture_id"
+            placeholder="Enter Lecture ID"
+            required
+        >
+
+        <button type="submit">Register Attendance</button>
+    </form>
 
 </body>
 </html>
