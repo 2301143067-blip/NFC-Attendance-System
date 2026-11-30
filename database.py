@@ -41,7 +41,7 @@ def create_tables():
 
     conn.commit()
     conn.close()
-    def add_student(name, card_id):
+def add_student(name, card_id):
     conn = connect_db()
     cursor = conn.cursor()
 
@@ -67,7 +67,7 @@ def get_student_by_card(card_id):
     conn.close()
 
     return student
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import sqlite3
 
 def register_attendance(card_id, lecture_id):
@@ -80,7 +80,7 @@ def register_attendance(card_id, lecture_id):
         conn.close()
         return "Student not found"
 
-    now = datetime.now()
+    now = datetime.now(timezone(timedelta(hours=3)))
 
     try:
         cursor.execute("""
@@ -116,3 +116,21 @@ def add_lecture(course_name, lecture_date):
     conn.close()
 
     return "Lecture added successfully"
+
+
+def get_all_attendance():
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT students.name, students.card_id, lectures.course_name,
+               attendance.date, attendance.time, attendance.status
+        FROM attendance
+        JOIN students ON attendance.student_id = students.id
+        JOIN lectures ON attendance.lecture_id = lectures.id
+        ORDER BY attendance.date DESC, attendance.time DESC
+    """)
+
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
