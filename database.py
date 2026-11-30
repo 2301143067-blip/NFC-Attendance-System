@@ -54,3 +54,16 @@ def create_tables():
     conn.close()
 
     return "Student added successfully"
+def get_student_by_card(card_id):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM students WHERE card_id = ?",
+        (card_id,)
+    )
+
+    student = cursor.fetchone()
+    conn.close()
+
+    return student
