@@ -134,3 +134,12 @@ def get_all_attendance():
     rows = cursor.fetchall()
     conn.close()
     return rows
+
+
+def get_all_lectures():
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, course_name, lecture_date FROM lectures ORDER BY id DESC")
+    rows = cursor.fetchall()
+    conn.close()
+    return rows

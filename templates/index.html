@@ -2,36 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NFC Attendance System</title>
 </head>
 <body>
-
     <h1>NFC Attendance System</h1>
-
     <h2>Student Attendance</h2>
 
     <form action="/attendance" method="POST">
         <label>NFC Card ID:</label>
-        <input
-            type="text"
-            name="card_id"
-            placeholder="Enter Card ID"
-            required
-        >
+        <input type="text" name="card_id" placeholder="Enter Card ID" required>
 
-        <label>Lecture ID:</label>
-        <input
-            type="number"
-            name="lecture_id"
-            placeholder="Enter Lecture ID"
-            required
-        >
+        <label>Lecture:</label>
+        <select name="lecture_id" required>{% for l in lectures %}<option value="{{ l[0] }}">{{ l[1] }} ({{ l[2] }})</option>{% endfor %}</select>
 
         <button type="submit">Register Attendance</button>
     </form>
 
-<br><a href="/records">View Attendance Records</a>
-<br><a href="/manage">Manage Students and Lectures</a>
+    <br>
+    <button type="button" id="scanBtn" style="font-size:18px;padding:10px">Scan NFC Card</button>
+    <p id="nfcStatus"></p>
+
+    <br>
+    <a href="/records">View Attendance Records</a><br>
+    <a href="/manage">Manage Students and Lectures</a>
+
+    <script>
+    document.getElementById("scanBtn").onclick = async () => {
+        const status = document.getElementById("nfcStatus");
+        const cardInput = document.querySelector('input[name="card_id"]');
+        if (!("NDEFReader" in window)) {
+            status.textContent = "Web NFC is not supported. Use Chrome on Android.";
+            return;
+        }
+        try {
+            const reader = new NDEFReader();
+            await reader.scan();
+            status.textContent = "Hold the card to the back of the phone...";
+            reader.onreading = (event) => {
+                cardInput.value = event.serialNumber.replace(/:/g, "").toUpperCase();
+                status.textContent = "Card read: " + cardInput.value;
+            };
+        } catch (e) {
+            status.textContent = "Error: " + e;
+        }
+    };
+    </script>
 </body>
 </html>

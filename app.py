@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from database import create_tables, register_attendance, get_all_attendance, add_student, add_lecture
+from database import create_tables, register_attendance, get_all_attendance, add_student, add_lecture, get_all_lectures
 
 app = Flask(__name__)
 
@@ -7,7 +7,7 @@ create_tables()
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", lectures=get_all_lectures())
 
 
 @app.route("/attendance", methods=["POST"])
