@@ -1,9 +1,11 @@
+from auth import admin_required
 from flask import Flask, render_template, request
 from database import create_tables, register_attendance, get_all_attendance, add_student, add_lecture, get_all_lectures
 
 app = Flask(__name__)
 
 create_tables()
+
 
 @app.route("/")
 def home():
@@ -29,17 +31,20 @@ def attendance():
 
 
 @app.route("/records")
+@admin_required
 def records():
     data = get_all_attendance()
     return render_template("records.html", records=data)
 
 
 @app.route("/manage")
+@admin_required
 def manage():
     return render_template("manage.html")
 
 
 @app.route("/add_student", methods=["POST"])
+@admin_required
 def add_student_route():
     name = request.form.get("name")
     card_id = request.form.get("card_id")
@@ -54,6 +59,7 @@ def add_student_route():
 
 
 @app.route("/add_lecture", methods=["POST"])
+@admin_required
 def add_lecture_route():
     course_name = request.form.get("course_name")
     lecture_date = request.form.get("lecture_date")
